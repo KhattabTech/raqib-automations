@@ -1,1 +1,4 @@
 project_id = "husoemecvfxfvosgtxyp"
+
+[functions.create-instance]
+verify_jwt = false

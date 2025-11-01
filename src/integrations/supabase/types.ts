@@ -14,7 +14,181 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      customers: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          instance_id: string | null
+          last_contact: string | null
+          name: string | null
+          notes: string | null
+          phone_number: string
+          tags: string[] | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          instance_id?: string | null
+          last_contact?: string | null
+          name?: string | null
+          notes?: string | null
+          phone_number: string
+          tags?: string[] | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          instance_id?: string | null
+          last_contact?: string | null
+          name?: string | null
+          notes?: string | null
+          phone_number?: string
+          tags?: string[] | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customers_instance_id_fkey"
+            columns: ["instance_id"]
+            isOneToOne: false
+            referencedRelation: "instances"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      instances: {
+        Row: {
+          created_at: string
+          id: string
+          instance_key: string
+          instance_name: string
+          phone_number: string | null
+          qr_code: string | null
+          status: string
+          updated_at: string
+          user_id: string | null
+          webhook_url: string
+          workflow_id: string
+          workflow_name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          instance_key: string
+          instance_name: string
+          phone_number?: string | null
+          qr_code?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+          webhook_url: string
+          workflow_id: string
+          workflow_name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          instance_key?: string
+          instance_name?: string
+          phone_number?: string | null
+          qr_code?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+          webhook_url?: string
+          workflow_id?: string
+          workflow_name?: string
+        }
+        Relationships: []
+      }
+      messages: {
+        Row: {
+          created_at: string
+          from_number: string
+          id: string
+          instance_id: string | null
+          is_from_me: boolean
+          media_url: string | null
+          message_id: string
+          message_text: string | null
+          message_type: string
+          status: string
+          to_number: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          from_number: string
+          id?: string
+          instance_id?: string | null
+          is_from_me?: boolean
+          media_url?: string | null
+          message_id: string
+          message_text?: string | null
+          message_type?: string
+          status?: string
+          to_number?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          from_number?: string
+          id?: string
+          instance_id?: string | null
+          is_from_me?: boolean
+          media_url?: string | null
+          message_id?: string
+          message_text?: string | null
+          message_type?: string
+          status?: string
+          to_number?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_instance_id_fkey"
+            columns: ["instance_id"]
+            isOneToOne: false
+            referencedRelation: "instances"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
