@@ -96,14 +96,22 @@ serve(async (req: Request) => {
     }
 
     const workflowDetails = await workflowDetailsResponse.json();
-    console.log('Workflow details retrieved');
+    console.log('Workflow details retrieved:', JSON.stringify(workflowDetails).substring(0, 200));
+
+    // The response might be wrapped in 'data' or be the workflow directly
+    const workflowData = workflowDetails.data || workflowDetails;
+    
+    if (!workflowData.nodes) {
+      console.error('No nodes found in workflow:', workflowData);
+      throw new Error('Invalid workflow structure: nodes not found');
+    }
 
     // Create new workflow with updated values
     const newWorkflow = {
-      ...workflowDetails.data,
+      ...workflowData,
       name: instance_name,
       id: undefined, // Remove ID to create new workflow
-      nodes: workflowDetails.data.nodes.map((node: any) => {
+      nodes: workflowData.nodes.map((node: any) => {
         // Update webhook nodes with new UUID
         if (node.type === 'n8n-nodes-base.webhook') {
           return {
