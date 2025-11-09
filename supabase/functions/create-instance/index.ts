@@ -137,6 +137,7 @@ serve(async (req: Request) => {
       staticData: workflowData.staticData || null,
     };
 
+    let createdWorkflowId: string | null = null;
     const createWorkflowResponse = await fetch(`${n8nBaseUrl}/api/v1/workflows`, {
       method: 'POST',
       headers: {
@@ -151,7 +152,12 @@ serve(async (req: Request) => {
     }
 
     const createdWorkflow = await createWorkflowResponse.json();
-    console.log('New workflow created:', createdWorkflow.data.id);
+    const createdWorkflowData = createdWorkflow.data || createdWorkflow;
+    createdWorkflowId = createdWorkflowData?.id ?? null;
+    if (!createdWorkflowId) {
+      throw new Error(`Failed to parse created workflow id: ${JSON.stringify(createdWorkflow).slice(0, 300)}`);
+    }
+    console.log('New workflow created:', createdWorkflowId);
 
     // Step 2: Create instance in Evolution API
     console.log('Step 2: Creating instance in Evolution API...');
@@ -169,13 +175,14 @@ serve(async (req: Request) => {
     });
 
     if (!createInstanceResponse.ok) {
-      // Rollback: Delete created workflow
-      await fetch(`${n8nBaseUrl}/api/v1/workflows/${createdWorkflow.data.id}`, {
-        method: 'DELETE',
-        headers: {
-          'X-N8N-API-KEY': n8nApiToken,
-        },
-      });
+       if (createdWorkflowId) {
+         await fetch(`${n8nBaseUrl}/api/v1/workflows/${createdWorkflowId}`, {
+           method: 'DELETE',
+           headers: {
+             'X-N8N-API-KEY': n8nApiToken,
+           },
+         });
+       }
       throw new Error(`Failed to create Evolution instance: ${await createInstanceResponse.text()}`);
     }
 
@@ -218,9 +225,9 @@ serve(async (req: Request) => {
         user_id: user.id,
         instance_name: instance_name,
         instance_key: instance_key,
-        webhook_url: webhook_url,
-        workflow_id: createdWorkflow.data.id,
-        workflow_name: instance_name,
+         webhook_url: webhook_url,
+         workflow_id: createdWorkflowId,
+         workflow_name: instance_name,
         status: 'pending',
         qr_code: evolutionInstance.qrcode?.base64 || null,
       })
