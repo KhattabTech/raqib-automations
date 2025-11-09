@@ -106,11 +106,9 @@ serve(async (req: Request) => {
       throw new Error('Invalid workflow structure: nodes not found');
     }
 
-    // Create new workflow with updated values
+    // Create new workflow with ONLY the required properties for n8n API
     const newWorkflow = {
-      ...workflowData,
       name: instance_name,
-      id: undefined, // Remove ID to create new workflow
       nodes: workflowData.nodes.map((node: any) => {
         // Update webhook nodes with new UUID
         if (node.type === 'n8n-nodes-base.webhook') {
@@ -134,6 +132,9 @@ serve(async (req: Request) => {
         }
         return node;
       }),
+      connections: workflowData.connections || {},
+      settings: workflowData.settings || {},
+      staticData: workflowData.staticData || null,
     };
 
     const createWorkflowResponse = await fetch(`${n8nBaseUrl}/api/v1/workflows`, {
