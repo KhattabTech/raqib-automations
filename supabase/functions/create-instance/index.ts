@@ -182,6 +182,7 @@ serve(async (req: Request) => {
       body: JSON.stringify({
         instanceName: instance_key,
         qrcode: true,
+        integration: "WHATSAPP-BAILEYS",
       }),
     });
 
