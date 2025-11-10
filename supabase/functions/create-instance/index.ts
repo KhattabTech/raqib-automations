@@ -175,6 +175,8 @@ serve(async (req: Request) => {
       headers: {
         'Authorization': `Bearer ${evolutionApiKey}`,
         'apikey': evolutionApiKey,
+        'X-API-KEY': evolutionApiKey,
+        'x-api-key': evolutionApiKey,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -187,13 +189,18 @@ serve(async (req: Request) => {
        if (createdWorkflowId) {
          await fetch(`${n8nBaseUrl}/api/v1/workflows/${createdWorkflowId}`, {
            method: 'DELETE',
-           headers: {
-             'X-N8N-API-KEY': n8nApiToken,
-           },
+           headers: { 'X-N8N-API-KEY': n8nApiToken },
          });
        }
-      throw new Error(`Failed to create Evolution instance: ${await createInstanceResponse.text()}`);
-    }
+       const errText = await createInstanceResponse.text();
+       console.error('Evolution create failed:', createInstanceResponse.status, errText);
+       let details: unknown = errText;
+       try { details = JSON.parse(errText); } catch {}
+       return new Response(
+         JSON.stringify({ success: false, error: 'Evolution create failed', details }),
+         { status: createInstanceResponse.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+       );
+     }
 
     const evolutionInstance = await createInstanceResponse.json();
     console.log('Evolution instance created');
