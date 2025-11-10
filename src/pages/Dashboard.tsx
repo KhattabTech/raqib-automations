@@ -28,6 +28,10 @@ const Dashboard = () => {
   useEffect(() => {
     checkUser();
     loadInstances();
+    
+    // Auto-refresh instances every 10 seconds
+    const interval = setInterval(loadInstances, 10000);
+    return () => clearInterval(interval);
   }, []);
 
   const checkUser = async () => {
@@ -240,21 +244,40 @@ const Dashboard = () => {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {instances.map((instance) => (
-                  <Card key={instance.id} className="border-2 hover:shadow-lg transition-all">
+                  <Card 
+                    key={instance.id} 
+                    className="border-2 hover:shadow-lg transition-all cursor-pointer"
+                    onClick={() => navigate(`/instance/${instance.instance_key}`)}
+                  >
                     <CardHeader>
                       <CardTitle className="text-lg">{instance.instance_name}</CardTitle>
-                      <CardDescription>
-                        {instance.status === "connected" ? "متصل" : "في الانتظار"}
+                      <CardDescription className="flex items-center gap-2">
+                        <span className={`w-2 h-2 rounded-full ${
+                          instance.status === "connected" ? "bg-green-500" : 
+                          instance.status === "connecting" ? "bg-yellow-500" : 
+                          "bg-gray-500"
+                        }`}></span>
+                        {instance.status === "connected" ? "متصل" : 
+                         instance.status === "connecting" ? "يتصل..." : 
+                         "في الانتظار"}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
                       <div className="text-sm space-y-2">
-                        <p className="text-muted-foreground">
+                        <p className="text-muted-foreground truncate">
                           <span className="font-semibold">Instance Key:</span> {instance.instance_key}
                         </p>
-                        <p className="text-muted-foreground">
-                          <span className="font-semibold">Workflow ID:</span> {instance.workflow_id}
-                        </p>
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="w-full mt-2"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate(`/instance/${instance.instance_key}`);
+                          }}
+                        >
+                          عرض التفاصيل
+                        </Button>
                       </div>
                     </CardContent>
                   </Card>

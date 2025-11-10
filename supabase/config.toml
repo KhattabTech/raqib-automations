@@ -2,3 +2,9 @@ project_id = "husoemecvfxfvosgtxyp"
 
 [functions.create-instance]
 verify_jwt = false
+
+[functions.control-instance]
+verify_jwt = false
+
+[functions.fetch-qrcode]
+verify_jwt = false
