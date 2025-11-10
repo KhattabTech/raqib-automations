@@ -22,6 +22,14 @@ serve(async (req: Request) => {
     const evolutionApiKey = Deno.env.get('EVOLUTION_API_KEY')!;
     const n8nApiToken = Deno.env.get('N8N_API_TOKEN')!;
 
+    if (!evolutionApiKey) {
+      throw new Error('EVOLUTION_API_KEY is not configured');
+    }
+    if (!n8nApiToken) {
+      throw new Error('N8N_API_TOKEN is not configured');
+    }
+    console.log('Secrets present for external services');
+
     const evolutionBaseUrl = 'https://evo.raqib.cloud';
     const n8nBaseUrl = 'https://n8n.raqib.cloud';
 
@@ -166,6 +174,7 @@ serve(async (req: Request) => {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${evolutionApiKey}`,
+        'apikey': evolutionApiKey,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -196,6 +205,7 @@ serve(async (req: Request) => {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${evolutionApiKey}`,
+        'apikey': evolutionApiKey,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
