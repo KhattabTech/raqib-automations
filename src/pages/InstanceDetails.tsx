@@ -26,9 +26,43 @@ const InstanceDetails = () => {
 
   useEffect(() => {
     loadInstance();
-    const interval = setInterval(loadInstance, 10000); // Refresh every 10 seconds
+    const interval = setInterval(loadInstance, 5000); // Refresh every 5 seconds
     return () => clearInterval(interval);
   }, [instanceKey]);
+
+  useEffect(() => {
+    // Check connection status from Evolution API
+    const checkConnectionStatus = async () => {
+      if (!instance || instance.status === "connected") return;
+      
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) return;
+
+        const response = await supabase.functions.invoke("fetch-qrcode", {
+          body: { instance_key: instanceKey },
+          headers: { Authorization: `Bearer ${session.access_token}` }
+        });
+
+        if (response.data?.data?.instance?.state === "open") {
+          // Update status to connected
+          await supabase
+            .from("instances")
+            .update({ status: "connected" })
+            .eq("instance_key", instanceKey);
+          
+          loadInstance();
+        }
+      } catch (error) {
+        console.error("Error checking connection:", error);
+      }
+    };
+
+    if (instance?.status !== "connected") {
+      const statusInterval = setInterval(checkConnectionStatus, 3000);
+      return () => clearInterval(statusInterval);
+    }
+  }, [instance, instanceKey]);
 
   const loadInstance = async () => {
     try {
@@ -286,9 +320,14 @@ const InstanceDetails = () => {
               امسح هذا الرمز باستخدام WhatsApp للربط
             </DialogDescription>
           </DialogHeader>
-          <div className="flex justify-center p-6 bg-white rounded-lg">
+          <div className="flex justify-center p-6 bg-white rounded-lg relative">
             {qrCode ? (
-              <img src={qrCode} alt="QR Code" className="w-64 h-64" />
+              <div className="relative">
+                <img src={qrCode} alt="QR Code" className="w-64 h-64" />
+                {instance?.status === "connected" && (
+                  <div className="absolute top-2 right-2 w-6 h-6 bg-green-500 rounded-full border-4 border-white shadow-lg animate-pulse"></div>
+                )}
+              </div>
             ) : (
               <div className="w-64 h-64 flex items-center justify-center">
                 <p className="text-muted-foreground">لا يوجد QR Code</p>

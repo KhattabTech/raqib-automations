@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plus, MessageSquare, Users, TrendingUp, LogOut } from "lucide-react";
+import { Plus, MessageSquare, Users, TrendingUp, LogOut, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -101,6 +101,44 @@ const Dashboard = () => {
       });
     } finally {
       setCreating(false);
+    }
+  };
+
+  const handleDeleteInstance = async (instanceKey: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    
+    if (!confirm("هل أنت متأكد من حذف هذا Instance؟")) {
+      return;
+    }
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        throw new Error("Not authenticated");
+      }
+
+      const response = await supabase.functions.invoke("delete-instance", {
+        body: { instance_key: instanceKey },
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+
+      if (response.error) {
+        throw response.error;
+      }
+
+      toast({
+        title: "تم الحذف بنجاح",
+        description: "تم حذف Instance"
+      });
+
+      loadInstances();
+    } catch (error: any) {
+      console.error("Error deleting instance:", error);
+      toast({
+        title: "خطأ في الحذف",
+        description: error.message || "حدث خطأ أثناء حذف instance",
+        variant: "destructive"
+      });
     }
   };
   if (loading) {
@@ -214,7 +252,17 @@ const Dashboard = () => {
               </div> : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {instances.map(instance => <Card key={instance.id} className="border-2 hover:shadow-lg transition-all cursor-pointer" onClick={() => navigate(`/instance/${instance.instance_key}`)}>
                     <CardHeader>
-                      <CardTitle className="text-lg">{instance.instance_name}</CardTitle>
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-lg">{instance.instance_name}</CardTitle>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                          onClick={(e) => handleDeleteInstance(instance.instance_key, e)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                       <CardDescription className="flex items-center gap-2">
                         <span className={`w-2 h-2 rounded-full ${instance.status === "connected" ? "bg-green-500" : instance.status === "connecting" ? "bg-yellow-500" : "bg-gray-500"}`}></span>
                         {instance.status === "connected" ? "متصل" : instance.status === "connecting" ? "يتصل..." : "في الانتظار"}

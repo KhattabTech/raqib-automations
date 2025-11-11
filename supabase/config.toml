@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.fetch-qrcode]
 verify_jwt = false
+
+[functions.delete-instance]
+verify_jwt = false
