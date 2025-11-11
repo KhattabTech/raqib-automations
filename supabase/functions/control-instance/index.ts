@@ -8,7 +8,7 @@ const corsHeaders = {
 
 interface ControlInstanceRequest {
   instance_key: string;
-  action: 'start' | 'stop' | 'restart' | 'logout' | 'connect';
+  action: 'start' | 'stop' | 'restart' | 'logout' | 'connect' | 'enable_webhook' | 'disable_webhook';
 }
 
 serve(async (req: Request) => {
@@ -50,6 +50,7 @@ serve(async (req: Request) => {
 
     let endpoint = '';
     let method = 'POST';
+    let body: any = undefined;
 
     switch (action) {
       case 'start':
@@ -67,6 +68,14 @@ serve(async (req: Request) => {
       case 'connect':
         endpoint = `${evolutionBaseUrl}/instance/connect/${instance_key}`;
         break;
+      case 'enable_webhook':
+        endpoint = `${evolutionBaseUrl}/webhook/set/${instance_key}`;
+        body = { enabled: true };
+        break;
+      case 'disable_webhook':
+        endpoint = `${evolutionBaseUrl}/webhook/set/${instance_key}`;
+        body = { enabled: false };
+        break;
       default:
         throw new Error('Invalid action');
     }
@@ -80,6 +89,7 @@ serve(async (req: Request) => {
         'x-api-key': evolutionApiKey,
         'Content-Type': 'application/json',
       },
+      body: body ? JSON.stringify(body) : undefined,
     });
 
     if (!response.ok) {

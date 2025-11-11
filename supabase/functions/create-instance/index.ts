@@ -218,13 +218,10 @@ serve(async (req: Request) => {
       },
       body: JSON.stringify({
         url: webhook_url,
+        enabled: true,
+        webhook_base64: true,
         webhook_by_events: true,
-        events: [
-          'MESSAGES_UPSERT',
-          'MESSAGES_UPDATE',
-          'CONNECTION_UPDATE',
-          'QRCODE_UPDATED'
-        ],
+        events: ['MESSAGES_UPSERT'],
       }),
     });
 

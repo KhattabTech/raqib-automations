@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Power, PowerOff, RefreshCw, QrCode, MessageSquare } from "lucide-react";
+import { ArrowLeft, Power, PowerOff, RefreshCw, QrCode, MessageSquare, Play, Pause } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -23,6 +23,7 @@ const InstanceDetails = () => {
   const [qrDialogOpen, setQrDialogOpen] = useState(false);
   const [qrCode, setQrCode] = useState<string | null>(null);
   const [fetchingQr, setFetchingQr] = useState(false);
+  const [webhookEnabled, setWebhookEnabled] = useState(true);
 
   useEffect(() => {
     loadInstance();
@@ -86,7 +87,7 @@ const InstanceDetails = () => {
     }
   };
 
-  const handleControl = async (action: 'start' | 'stop' | 'restart') => {
+  const handleControl = async (action: 'start' | 'stop' | 'restart' | 'enable_webhook' | 'disable_webhook') => {
     setControlling(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -99,10 +100,21 @@ const InstanceDetails = () => {
 
       if (response.error) throw response.error;
 
+      const actionMessages: Record<string, string> = {
+        start: 'تشغيل',
+        stop: 'إيقاف',
+        restart: 'إعادة تشغيل',
+        enable_webhook: 'تشغيل البوت',
+        disable_webhook: 'إيقاف البوت',
+      };
+
       toast({
         title: "تم بنجاح",
-        description: `تم ${action === 'start' ? 'تشغيل' : action === 'stop' ? 'إيقاف' : 'إعادة تشغيل'} البوت`,
+        description: `تم ${actionMessages[action]} بنجاح`,
       });
+
+      if (action === 'enable_webhook') setWebhookEnabled(true);
+      if (action === 'disable_webhook') setWebhookEnabled(false);
 
       setTimeout(loadInstance, 2000);
     } catch (error: any) {
@@ -239,7 +251,7 @@ const InstanceDetails = () => {
           {/* Control Buttons */}
           <Card className="border-0 shadow-xl">
             <CardHeader>
-              <CardTitle className="text-xl">التحكم في البوت</CardTitle>
+              <CardTitle className="text-xl">التحكم في Instance</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -278,6 +290,35 @@ const InstanceDetails = () => {
                 >
                   <QrCode className="ml-2 h-5 w-5" />
                   {fetchingQr ? "جاري الجلب..." : "QR Code"}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Bot Control Buttons */}
+          <Card className="border-0 shadow-xl">
+            <CardHeader>
+              <CardTitle className="text-xl">التحكم في البوت</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-4">
+                <Button
+                  onClick={() => handleControl('enable_webhook')}
+                  disabled={controlling || webhookEnabled}
+                  className="bg-green-600 hover:bg-green-700"
+                  size="lg"
+                >
+                  <Play className="ml-2 h-5 w-5" />
+                  تشغيل البوت
+                </Button>
+                <Button
+                  onClick={() => handleControl('disable_webhook')}
+                  disabled={controlling || !webhookEnabled}
+                  variant="destructive"
+                  size="lg"
+                >
+                  <Pause className="ml-2 h-5 w-5" />
+                  إيقاف البوت
                 </Button>
               </div>
             </CardContent>
