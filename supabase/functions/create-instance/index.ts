@@ -238,6 +238,7 @@ serve(async (req: Request) => {
     console.log('Step 4: Creating n8n Integration in Evolution API...');
     
     const integrationPayload = {
+      enabled: true,
       integration: "N8N",
       number: instance_key,
       url: webhook_url,
@@ -258,7 +259,7 @@ serve(async (req: Request) => {
 
     console.log('Integration payload:', JSON.stringify(integrationPayload, null, 2));
 
-    const integrationResponse = await fetch(`${evolutionBaseUrl}/integration/set/${instance_key}`, {
+    const integrationResponse = await fetch(`${evolutionBaseUrl}/chatbot/set/${instance_key}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
