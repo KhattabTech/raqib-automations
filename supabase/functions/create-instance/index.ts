@@ -229,72 +229,10 @@ serve(async (req: Request) => {
       console.error('Failed to update webhook, but continuing...');
     }
 
-    console.log('Webhook updated');
+    console.log('Webhook configured successfully');
 
-    // Step 4: Create n8n Integration in Evolution API
-    console.log('Step 4: Creating n8n Integration in Evolution API...');
-    
-    const integrationPayload = {
-      enabled: true,
-      integration: "N8N",
-      number: instance_key,
-      url: webhook_url,
-      events: ["MESSAGES_UPSERT", "MESSAGES_UPDATE", "MESSAGES_DELETE", "SEND_MESSAGE"],
-      triggerType: "all",
-      triggerOperator: "contains",
-      triggerValue: "",
-      expireIn: 0,
-      keywordFinish: "تم ايقاف الرد الالي",
-      delayMessage: 0,
-      unknownMessage: "Listening from me",
-      listeningFromMe: true,
-      stopBotFromMe: true,
-      keepOpen: true,
-      debounceTime: 0,
-      ignoreJids: []
-    };
-
-    console.log('Integration payload:', JSON.stringify(integrationPayload, null, 2));
-
-    const integrationResponse = await fetch(`${evolutionBaseUrl}/chatbot/set/${instance_key}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${evolutionApiKey}`,
-        "apikey": evolutionApiKey,
-        "X-API-KEY": evolutionApiKey,
-        "x-api-key": evolutionApiKey,
-      },
-      body: JSON.stringify(integrationPayload),
-    });
-
-    if (!integrationResponse.ok) {
-      const integrationError = await integrationResponse.text();
-      console.error("Evolution integration failed:", integrationResponse.status, integrationError);
-      // Clean up: delete the created workflow
-      if (createdWorkflowId) {
-        try {
-          await fetch(`${n8nBaseUrl}/api/v1/workflows/${createdWorkflowId}`, {
-            method: "DELETE",
-            headers: { "X-N8N-API-KEY": n8nApiToken },
-          });
-        } catch (cleanupError) {
-          console.error("Failed to cleanup workflow:", cleanupError);
-        }
-      }
-      let integrationDetails: unknown = integrationError;
-      try { integrationDetails = JSON.parse(integrationError); } catch {}
-      return new Response(
-        JSON.stringify({ success: false, error: "Evolution integration failed", details: integrationDetails }),
-        { status: integrationResponse.status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-
-    const integrationResult = await integrationResponse.json();
-    console.log('Evolution integration created:', integrationResult);
-
-    // Step 5: Save to Supabase
-    console.log('Step 5: Saving to Supabase...');
+    // Step 4: Save to Supabase
+    console.log('Step 4: Saving to Supabase...');
     
     const { data: instanceData, error: dbError } = await supabase
       .from('instances')

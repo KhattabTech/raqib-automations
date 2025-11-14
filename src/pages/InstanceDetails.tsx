@@ -87,7 +87,7 @@ const InstanceDetails = () => {
     }
   };
 
-  const handleControl = async (action: 'start' | 'stop' | 'restart' | 'enable_webhook' | 'disable_webhook') => {
+  const handleControl = async (action: 'start' | 'stop' | 'restart') => {
     setControlling(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -104,8 +104,6 @@ const InstanceDetails = () => {
         start: 'تشغيل',
         stop: 'إيقاف',
         restart: 'إعادة تشغيل',
-        enable_webhook: 'تشغيل البوت',
-        disable_webhook: 'إيقاف البوت',
       };
 
       toast({
@@ -113,12 +111,39 @@ const InstanceDetails = () => {
         description: `تم ${actionMessages[action]} بنجاح`,
       });
 
-      if (action === 'enable_webhook') setWebhookEnabled(true);
-      if (action === 'disable_webhook') setWebhookEnabled(false);
-
       setTimeout(loadInstance, 2000);
     } catch (error: any) {
       console.error("Error controlling instance:", error);
+      toast({
+        title: "خطأ",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setControlling(false);
+    }
+  };
+
+  const handleToggleBot = async (enabled: boolean) => {
+    setControlling(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error("Not authenticated");
+
+      const response = await supabase.functions.invoke("toggle-bot", {
+        body: { instance_key: instanceKey, enabled },
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+
+      if (response.error) throw response.error;
+
+      setWebhookEnabled(enabled);
+      toast({
+        title: "تم بنجاح",
+        description: enabled ? 'تم تشغيل البوت بنجاح' : 'تم إيقاف البوت بنجاح',
+      });
+    } catch (error: any) {
+      console.error("Error toggling bot:", error);
       toast({
         title: "خطأ",
         description: error.message,
@@ -303,7 +328,7 @@ const InstanceDetails = () => {
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
                 <Button
-                  onClick={() => handleControl('enable_webhook')}
+                  onClick={() => handleToggleBot(true)}
                   disabled={controlling || webhookEnabled}
                   className="bg-green-600 hover:bg-green-700"
                   size="lg"
@@ -312,7 +337,7 @@ const InstanceDetails = () => {
                   تشغيل البوت
                 </Button>
                 <Button
-                  onClick={() => handleControl('disable_webhook')}
+                  onClick={() => handleToggleBot(false)}
                   disabled={controlling || !webhookEnabled}
                   variant="destructive"
                   size="lg"
