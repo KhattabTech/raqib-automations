@@ -7,6 +7,11 @@ import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import InstanceDetails from "./pages/InstanceDetails";
+import CRMLayout from "./components/CRMLayout";
+import CRM from "./pages/CRM";
+import Messages from "./pages/Messages";
+import CRMUsers from "./pages/CRMUsers";
+import Bookings from "./pages/Bookings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +27,12 @@ const App = () => (
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/instance/:instanceKey" element={<InstanceDetails />} />
+          <Route path="/crm" element={<CRMLayout />}>
+            <Route index element={<CRM />} />
+            <Route path="messages" element={<Messages />} />
+            <Route path="users" element={<CRMUsers />} />
+            <Route path="bookings" element={<Bookings />} />
+          </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
