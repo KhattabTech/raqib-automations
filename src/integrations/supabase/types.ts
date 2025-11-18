@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          created_at: string
+          date: string | null
+          id: string
+          name: string | null
+          user_number: string
+        }
+        Insert: {
+          created_at?: string
+          date?: string | null
+          id?: string
+          name?: string | null
+          user_number: string
+        }
+        Update: {
+          created_at?: string
+          date?: string | null
+          id?: string
+          name?: string | null
+          user_number?: string
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           created_at: string
@@ -189,12 +213,72 @@ export type Database = {
         }
         Relationships: []
       }
+      stats_daily: {
+        Row: {
+          bookings_count: number | null
+          created_at: string
+          day: string
+          id: string
+          new_users: number | null
+          total_messages: number | null
+          total_users: number | null
+        }
+        Insert: {
+          bookings_count?: number | null
+          created_at?: string
+          day: string
+          id?: string
+          new_users?: number | null
+          total_messages?: number | null
+          total_users?: number | null
+        }
+        Update: {
+          bookings_count?: number | null
+          created_at?: string
+          day?: string
+          id?: string
+          new_users?: number | null
+          total_messages?: number | null
+          total_users?: number | null
+        }
+        Relationships: []
+      }
+      users: {
+        Row: {
+          bot_status: string
+          created_at: string
+          first_message_date: string | null
+          id: string
+          last_message_date: string | null
+          name: string | null
+          number: string
+        }
+        Insert: {
+          bot_status?: string
+          created_at?: string
+          first_message_date?: string | null
+          id?: string
+          last_message_date?: string | null
+          name?: string | null
+          number: string
+        }
+        Update: {
+          bot_status?: string
+          created_at?: string
+          first_message_date?: string | null
+          id?: string
+          last_message_date?: string | null
+          name?: string | null
+          number?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      update_daily_stats: { Args: never; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
