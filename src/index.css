@@ -2,105 +2,92 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Raqib Tech Design System - Dark Neon Theme */
 
 @layer base {
   :root {
-    /* Raqib Brand Colors */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 5.5%;
+    /* Dark Theme by default - Neutral 950 */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 85%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 5.5%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 85%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 5.5%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 85%;
 
-    /* Primary: WhatsApp Green #25D366 */
-    --primary: 142 70% 49%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 142 70% 42%;
-    --primary-light: 142 70% 95%;
+    /* Primary: Neon Green #CCFF00 */
+    --primary: 72 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --primary-hover: 72 100% 45%;
+    --primary-light: 72 100% 20%;
 
-    /* Secondary: Dark Gray #1E1E1E */
-    --secondary: 0 0% 11.8%;
+    /* Secondary: Neutral 900 */
+    --secondary: 0 0% 10%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Muted: Light Gray #F4F5F6 */
-    --muted: 210 17% 96.5%;
-    --muted-foreground: 0 0% 40%;
+    /* Muted: Neutral 800 */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 45%;
 
-    /* Accent: Calm Blue #00A8E8 */
-    --accent: 197 100% 45%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 210 17% 92%;
-    --input: 210 17% 92%;
-    --ring: 142 70% 49%;
-
-    --radius: 0.75rem;
-
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(142, 70%, 49%), hsl(142, 70%, 38%));
-    --gradient-hero: linear-gradient(135deg, hsl(142, 70%, 49%), hsl(197, 100%, 45%));
-    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%), hsl(210, 17%, 98%));
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1);
-    --shadow-primary: 0 4px 14px 0 hsl(142 70% 49% / 0.25);
-
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-fast: all 0.15s ease;
-  }
-
-  .dark {
-    /* Dark mode: Dark Gray #1E1E1E */
-    --background: 0 0% 11.8%;
-    --foreground: 0 0% 96%;
-
-    --card: 0 0% 14%;
-    --card-foreground: 0 0% 96%;
-
-    --popover: 0 0% 14%;
-    --popover-foreground: 0 0% 96%;
-
-    --primary: 142 70% 49%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 142 70% 42%;
-    --primary-light: 142 70% 20%;
-
-    --secondary: 0 0% 20%;
-    --secondary-foreground: 0 0% 96%;
-
-    --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 60%;
-
-    --accent: 197 100% 45%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent: Same as primary for consistency */
+    --accent: 72 100% 50%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 142 70% 49%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 72 100% 50%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(142, 70%, 49%), hsl(142, 70%, 38%));
-    --gradient-hero: linear-gradient(135deg, hsl(142, 70%, 49%), hsl(197, 100%, 45%));
-    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 14%), hsl(0, 0%, 16%));
+    --radius: 0.5rem;
 
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4);
-    --shadow-primary: 0 4px 14px 0 hsl(142 70% 49% / 0.4);
+    /* Sidebar */
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 72 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 85%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 72 100% 50%;
+
+    /* Custom properties */
+    --neon: 72 100% 50%;
+    --glass-bg: 0 0% 9% / 0.6;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 85%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 85%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 85%;
+
+    --primary: 72 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --primary-hover: 72 100% 45%;
+    --primary-light: 72 100% 20%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 72 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 72 100% 50%;
   }
 }
 
@@ -110,6 +97,59 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(0 0% 4%);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 15%);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(72 100% 50%);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: hsl(0 0% 9% / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .text-neon {
+    color: hsl(72 100% 50%);
+  }
+
+  .bg-neon {
+    background-color: hsl(72 100% 50%);
+  }
+
+  .border-neon {
+    border-color: hsl(72 100% 50%);
+  }
+
+  .shadow-neon {
+    box-shadow: 0 0 15px hsl(72 100% 50% / 0.5);
+  }
+
+  .glow-neon {
+    box-shadow: 0 0 20px hsl(72 100% 50% / 0.4);
+  }
+
+  @keyframes subtle-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+
+  .animate-glow {
+    animation: subtle-pulse 4s infinite;
   }
 }
